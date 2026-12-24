@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P5R build checklist</title>
+<meta name="claude:search" content="A hand-held Persona 5 Royal guide for finishing 14 persona builds before New Game Plus. Pick a persona and follow one step at a time, with the menu to open, what to select, and recipes for missing ingredients. Includes a daily plan from January 17, a skill card list, Network Fusion help and the 99-stat method. Red, black and white fan guide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121012);--ink:light-dark(#151113,#f6f1f2);--soft:light-dark(#f3eeee,#221c1f);--mut:light-dark(#5d5357,#b9adb1);--line:light-dark(#d9cfd1,#40363a);--red:#c40f2b;--rt:light-dark(#b20c26,#ff7c8c);--yel:#ffe04d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:115%;font-weight:850;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,5vw,40px)}h3{font-size:20px;margin-top:30px}p{max-width:68ch;margin:10px 0}
+.band{padding:clamp(28px,5vw,60px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+a{color:inherit}button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--yel);outline-offset:2px;box-shadow:0 0 0 5px #151113}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--red);color:#fff;clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),0 100%);padding-bottom:64px}
+.top h1{font-size:clamp(34px,7vw,52px)}
+.nav{display:flex;gap:8px;overflow-x:auto;margin:18px 0 0}.nav a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 14px;background:#151113;color:#fff;text-decoration:none;font-weight:650}
+#deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px;margin-top:22px}
+#deck a{position:relative;aspect-ratio:5/7;background:#fff;color:#151113;text-decoration:none;padding:9px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:5px 5px 0 #7b0718}
+#deck a[aria-current=true]{background:#151113;color:#fff}
+#deck b{font-size:30px;line-height:1;font-stretch:80%;font-weight:900}
+#deck span{font-weight:750;font-size:14px;line-height:1.15}
+#deck i{position:absolute;inset:auto 0 0;height:6px;background:var(--yel);transform-origin:left}
+#deck small{font-size:13px;font-weight:500;display:block;margin-bottom:5px}
+@media(max-width:600px){#deck a{aspect-ratio:1}}
+</style>
+<header class="top band"><div class="in">
+<h1>14 builds, ready for New Game+</h1>
+<p>Follow the <a href="#dates">daily plan</a>, or tap a card. Each build shows you one step at a time. Your progress is saved on this device. 13 builds can be started or finished in this run; Satanael is NG+ only.</p>
+<nav id="deck" aria-label="Builds"></nav>
+<nav class="nav" aria-label="Sections"><a href="#dates">Daily plan</a><a href="#start">Start here</a><a href="#cards">Skill cards</a><a href="#network">Magic Ability</a><a href="#stats">99 stats</a><a href="#sure">What to double-check</a></nav>
+</div></header>
+
+<style>
+.bh{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:end;justify-content:space-between}
+.bh h2{font-size:clamp(32px,7vw,48px)}.meta{color:var(--mut);margin:4px 0 0}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;margin-top:20px}
+.trait{background:#151113;color:#fff;padding:14px 16px}.trait b{color:var(--yel);font-size:20px;display:block}
+.sk{list-style:none;margin:0;padding:0}.sk li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sk strong{font-weight:750}.sk em{font-style:normal;font-weight:700;font-size:13px;padding:2px 8px;align-self:start;background:var(--soft)}
+.sk em.network,.sk em.gallows{background:var(--yel);color:#151113}.sk em.card{background:var(--red);color:#fff}
+.sk p{grid-column:1/-1;margin:0;color:var(--mut);font-size:15px}
+.st{list-style:none;margin:0;padding:0}.st li{border-bottom:1px solid var(--line)}
+.st label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:13px 0;cursor:pointer;min-height:44px}
+.st input{appearance:none;width:26px;height:26px;margin:0;border:2px solid var(--ink);background:var(--bg);display:grid;place-items:center}
+.st input:checked{background:var(--red);border-color:var(--red)}.st input:checked::after{content:"";width:12px;height:6px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
+.st input:checked~div{color:var(--mut)}
+.fx{display:block;background:var(--soft);padding:8px 10px;margin-top:6px;font-weight:650}.fx s{text-decoration:none;color:var(--rt)}
+.fx small{display:block;font-size:14px;font-weight:450;color:var(--mut)}
+.need{border:2px solid var(--ink);padding:12px 14px;margin:18px 0 0}
+.play{background:#151113;color:#fff;padding:clamp(18px,4vw,32px);margin-top:22px;--soft:#2b2326;--line:#4a3e43;--mut:#c9bdc1;--rt:#ff7c8c;--ink:#fff;--bg:#151113}
+.play h3{margin:4px 0 0;font-size:clamp(24px,5vw,34px)}.play ol{padding-left:26px;margin:16px 0}.play ol li{margin:12px 0;max-width:64ch;padding-left:4px}.play ol li::marker{font-weight:850;color:var(--yel)}
+.bar{height:8px;background:#4a3e43;margin:10px 0 18px}.bar i{display:block;height:100%;background:var(--yel)}
+.play .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.play .go button{min-height:50px;padding:0 20px;border:2px solid #fff;background:none;color:#fff;font-weight:750}.play .go .yes{background:var(--yel);border-color:var(--yel);color:#151113;flex:1 1 180px}
+.play mark{background:var(--yel);color:#151113;font-weight:700;padding:1px 6px}.play .w{border:2px solid var(--yel);padding:10px 12px;margin:14px 0 0}
+.play details{margin:10px 0 0;border:1px solid var(--line);padding:0 12px}.play summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:700}.play details details{margin-bottom:10px}.play details p{margin:0 0 10px}
+.all{list-style:none;padding:0;margin:12px 0 0}.all li{display:grid;grid-template-columns:44px minmax(0,1fr);border-bottom:1px solid var(--line);align-items:center}.all label{display:grid;place-items:center;min-height:48px}.all button{border:0;background:none;color:inherit;text-align:left;min-height:48px;padding:8px 0}.all .cur button{font-weight:800;color:var(--rt)}
+.all input{appearance:none;width:26px;height:26px;margin:0;border:2px solid var(--ink);background:var(--bg);display:grid;place-items:center}.all input:checked{background:var(--red);border-color:var(--red)}.all input:checked::after{content:"";width:12px;height:6px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
+.lk{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0 40px}.lk a{min-height:44px;display:flex;align-items:center;padding:0 12px;border:2px solid currentColor;font-weight:700;text-decoration:none}
+.pn{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pn button{min-height:44px;padding:0 16px;border:2px solid var(--ink);background:none;color:inherit;font-weight:700}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>
+<main class="band" id="build"><div class="in" id="view" aria-live="polite"></div></main>
+
+<style>.dark{background:#151113;color:#fff;--line:#4a3e43;--mut:#c9bdc1;--soft:#2b2326;--bg:#151113;--ink:#fff;--rt:#ff7c8c}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px 44px}.two>*{margin-top:18px}ol.plain{padding-left:22px;margin:10px 0}ol.plain li{margin:7px 0;max-width:66ch}</style>
+<style>#days{list-style:none;margin:18px 0 0;padding:0}#days>li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 20px;padding:18px 0;border-top:1px solid var(--line)}
+#days h3{margin:0;font-size:26px}#days h3 small{display:block;font-size:14px;font-weight:500;color:var(--mut)}#days .now{background:var(--red);--mut:#fff;--bg:#7b0718;--line:#e8707f;margin-inline:-14px;padding-inline:14px}#days .now h3 small::after{content:"You are here";display:block;color:var(--yel);font-weight:750}
+#days .st li{border:0}#days .st label{padding:8px 0}#days .st b{color:var(--yel)}#days .ans{margin:0 0 4px}
+@media(max-width:560px){#days>li{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band dark" id="dates"><div class="in"><h2>Your plan, 1/17 to the end</h2>
+<p>The highlighted day is the first one with something left to tick. Using the Velvet Room doesn't use up a time slot, so do those jobs whenever you're out. Mementos and the Palace use the daytime slot.</p>
+<p>If you've already seen a teammate's special event, use that slot for Mementos. On free evenings, work on Mishima or Kawakami if either is below rank 10.</p>
+<ol id="days"></ol></div></section>
+<section class="band dark" id="start"><div class="in"><h2>Do these before any build</h2>
+<ul class="st" id="prep"></ul>
+<h3>Can you use the free DLC persona?</h3><p><b>Yes for Izanagi-no-Okami and Izanagi.</b> They already have the right trait, so you only need to add skills. Fusing Izanagi, as his steps show, saves gallows reloads.</p><p><b>No for Raoul, Kaguya Picaro and Orpheus Picaro (F).</b> The free ones have the wrong trait, and a trait can't be changed later. Fuse your own copy, then register it over the free one. The free ones still work as ingredients and skill donors.</p>
+<h3>How many skills you can inherit</h3><p>Add up the skills on both ingredients. 3 to 5 lets you inherit 1, 6 to 8 lets you inherit 2, 9 to 11 lets you inherit 3, and 12 to 23 lets you inherit 4. Any skill counts, so fill a weak ingredient with cheap skills or level it if you're short.</p><p>Passive skills can go on any persona. Signature skills such as Hassou Tobi can't be passed on.</p>
+<div class="two">
+<div><h3>How skills reach a persona</h3><p><b>Inherit:</b> when you fuse, pick the skill from an ingredient. Pick the trait on the same screen.</p><p><b>Card:</b> turn the listed persona into a skill card in the electric chair, then use the card.</p><p><b>Gallows:</b> save, sacrifice a persona that knows the skill into your build, and reload until that skill is the one that passes. A persona can be strengthened once a day; registering, removing and resummoning it gets round that.</p><p><b>Learn:</b> level the persona until it learns the skill itself.</p></div>
+<div><h3>The order that avoids wasted work</h3><ol class="plain"><li>Trait first. It locks at fusion and can't be changed later.</li><li>Inherited skills in the same fusion.</li><li>Level-up skills.</li><li>Skill cards and gallows.</li><li>Stats last.</li><li>Register after every stage. The compendium is what carries into NG+.</li></ol></div></div>
+</div></section>
+
+<style>table{border-collapse:collapse;width:100%;margin-top:18px}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mut)}td:first-child{font-weight:750}.al{color:var(--rt);font-weight:700}
+@media(max-width:640px){thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:1px 0}td[data-l]::before{content:attr(data-l) ": ";color:var(--mut)}}
+#q{width:100%;max-width:420px;min-height:46px;font:inherit;padding:0 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);margin-top:14px}</style>
+<section class="band" id="cards"><div class="in"><h2>Skill card shopping list</h2>
+<p id="tot"></p><p>Use the <b>first</b> chair action of an alarm for an “alarm” card. A second use in the same alarm almost always causes an accident. Make normal cards when there’s no alarm.</p><p><b>Every card and every copy uses one Blank Card.</b> Jose sells them in Mementos for 15 flowers. For copies, find Yusuke in the Shibuya Underground Walkway in the daytime. At rank 7 or higher he copies on the spot; below that it takes a day.</p>
+<label for="q"><b>Filter by skill, persona or build</b></label><br><input id="q" type="search" autocomplete="off">
+<table><thead><tr><th>Skill</th><th>How to get it</th><th>Copies</th><th>For</th></tr></thead><tbody id="ct"></tbody></table>
+</div></section>
+
+<section class="band" id="network" style="background:var(--yel);color:#151113"><div class="in"><h2>Magic Ability needs Network Fusion</h2>
+<div class="two"><div><p>Six builds use <b>Magic Ability</b> and Izanagi-no-Okami also uses <b>Almighty Amp</b>. No persona learns either one and neither has a card. They only appear as random bonus skills in online Network Fusion.</p>
+<ol class="plain"><li>Connect your Switch online and turn off autosave.</li><li>Save, then open Network Fusion in the Velvet Room. Send in a cheap persona.</li><li>Check the results for Magic Ability or Almighty Amp. If they're missing, refresh or reload.</li><li>Register the persona that has it. It is now your donor.</li><li>Save, then sacrifice the donor into a build at the gallows. Reload until the skill passes.</li><li>Resummon the donor and repeat for the next build.</li></ol></div>
+<div><h3>Limits</h3><p>You get one Network Fusion per in-game day, so start today. Reloading is how players get round the luck.</p><h3>If you can't go online</h3><p>Fill the slot with Concentrate for now. For Izanagi-no-Okami, use Concentrate and Spell Master. These are stand-ins, not part of the original builds. You can swap the real skill in during NG+.</p></div></div></div></section>
+
+<section class="band" id="stats"><div class="in"><h2>Raising stats to 99</h2>
+<div class="two"><div><ol class="plain"><li>Finish the build's trait and skills, then register it.</li><li>Before the alarm, summon the build and two or more cheap personas to fuse.</li><li>Pay Chihaya for Celestial Reading and go to Mementos.</li><li>Win fights on the first floor with Insta-Kill until the Velvet Room door turns red. Save.</li><li>Need an alarm card? Make it now, as your first action.</li><li>Fuse two cheap personas. The result has a yellow name.</li><li>Sacrifice the yellow persona <b>into</b> your build at the gallows. The “accident” adds about 10 random stat points and ends the alarm.</li><li>Register the build again. Fight for another alarm and repeat.</li></ol></div>
+<div><h3>How long it takes</h3><p>All 99s is 495 points in total. A persona sitting at 250 needs about 25 alarms at +10 each. Max one or two favourites and leave the rest strong but unfinished.</p><h3>Three ways to ruin it</h3><p>Don't buy from the compendium during an alarm, because then even your first action can be an accident.</p><p>Don't fuse a finished build during an alarm. Alarm fusions change one to three skills.</p><p>Don't sacrifice your build. It should always be the one receiving.</p></div></div></div></section>
+
+
+
+<section class="band" id="sure"><div class="in"><h2>What to double-check in game</h2>
+<div class="two"><div><h3>Solid</h3><p>Your 14 skill lists and traits come from your screenshots. Every fusion here was run through a calculator built from Royal's fusion data, which matched 154 of 155 published recipes.</p><p><b>Traits do chain.</b> The Velvet Room guide on GameFAQs says inherited traits can be passed on again. Players have posted finished chains for Orpheus F Picaro with Wealth of Lotus, and for Yoshitsune with Undying Fury using the same Zaou-Gongen and Angel fusion as this site.</p><p><b>Victory Cry can come from Izanagi-no-Okami.</b> A player lists him as the early gallows source for passing it to another persona.</p><h3>Look at the fusion preview</h3><p>DLC personas can change some results. If the preview shows a different persona, or your trait or skill isn't offered, back out. The number of skills you can inherit is limited, so take skills with no card first.</p></div>
+<div><h3>Less certain</h3><p>Guides disagree on whether Kasumi appears on 1/18. The plan still works if she doesn't, because she's around on most later weekdays.</p><p>Gallows transfers are random. Players report 30 or more reloads for one skill in bad cases, so use a card or inherit the skill when you can.</p><p>I didn't find anyone who had posted the longest chains step for step. Arsène, Maria and Kohryu are the ones to preview most carefully.</p><p>I couldn't open the YouTube video, so any tips spoken only there aren't included.</p></div></div>
+<p style="margin-top:26px">Data: <a href="https://github.com/aqiu384/megaten-fusion-tool">aqiu384 fusion tool</a>, <a href="https://github.com/chinhodado/persona5_calculator">chinhodado calculator</a>, <a href="https://megatenwiki.com/wiki/Skill_Cards_in_Persona_5_Royal">Megami Tensei Wiki skill cards</a>, <a href="https://megatenwiki.com/wiki/Fusion_Accident">fusion accidents</a>, <a href="https://segmentnext.com/persona-5/mechanics/network-fusion">Network Fusion</a>. Builds from <a href="https://youtu.be/qrTAncUtoL4">this video</a>. Unofficial fan guide.</p></div></section>
+
+<script>
+{
+// skill = [name, type, how]
+const B=[
+{"id": "yoshitsune", "n": "Yoshitsune", "num": "XVI", "a": "Tower, base Lv 87", "role": "Physical damage", "t": "Undying Fury", "te": "Raises physical damage by 30%.", "tf": "Comes from Zaou-Gongen (Twins rank 10).", "need": "Twins rank 10. Joker is Lv 83, so pay the extra fee to fuse above your level.", "s": [["Hassou Tobi", "learn", "Learned at Lv 94"], ["Brave Blade", "own", "Has it on fusion"], ["Ali Dance", "inherit", "From Raoul, through Okuninushi"], ["Insta-Heal", "card"], ["Apt Pupil", "inherit", "From Futsunushi"], ["Victory Cry", "gallows", "Sacrifice Izanagi-no-Okami"], ["Arms Master", "card"], ["Enduring Soul", "inherit", "Zaou-Gongen learns it at Lv 83"]]},
+{"id": "orpheus", "n": "Orpheus Picaro (F)", "num": "0", "a": "Fool, base Lv 13, DLC", "role": "Auto buffer and debuffer", "t": "Wealth of Lotus", "te": "Support skills cast on allies last 2 extra turns.", "tf": "Comes from Lakshmi (Chihaya rank 10).", "need": "This is the female Orpheus Picaro. The other Orpheus Picaro is Lv 29 and lacks Neo Cadenza. Make any Enduring Soul cards from her first, while she is cheap to summon.", "s": [["Neo Cadenza", "own", "Has it on fusion"], ["Debilitate", "card"], ["Insta-Heal", "card"], ["Spell Master", "card"], ["Repel Phys", "inherit", "Kaguya learns it at Lv 22"], ["Auto-Mataru", "card"], ["Auto-Maraku", "card"], ["Auto-Masuku", "card"]]},
+{"id": "fafnir", "n": "Fafnir", "num": "IX", "a": "Hermit, base Lv 86", "role": "Charge and Concentrate user", "t": "Immunity", "te": "Protects against ailments.", "tf": "Comes from a normal Arahabaki.", "need": "Do Fafnir before the Arahabaki build. That build replaces Immunity, the trait you need here. Sandalphon needs Mishima at rank 10.", "s": [["Charge", "card"], ["Concentrate", "card"], ["Repel Ice", "card"], ["Repel Elec", "card"], ["Repel Wind", "card"], ["Repel Psy", "card"], ["Repel Bless", "card"], ["Repel Curse", "inherit", "Sandalphon learns it at Lv 78"]]},
+{"id": "raoul", "n": "Raoul", "num": "0", "a": "Fool, base Lv 76, DLC", "role": "Sleep and Rage", "t": "Gloomy Child", "te": "Rain, snow and pollen effects are always active.", "tf": "Comes from Sudama.", "need": "Your free first summon is fine as an Ali Dance donor. This build has to be fused, because the summoned one has the wrong trait.", "s": [["Phantom Show", "own", "Has it on fusion"], ["Wage War", "gallows", "Sacrifice Yaksini"], ["Rage Boost", "inherit", "Koppa Tengu learns it at Lv 13"], ["Ailment Boost", "inherit", "Dionysus learns it at Lv 73"], ["Ali Dance", "own", "Has it on fusion"], ["Insta-Heal", "card"], ["Repel Phys", "gallows", "Sacrifice Kaguya at Lv 22 or Girimehkala at Lv 50, or use a Chi You card"], ["Ambient Aid", "inherit", "Sudama learns it at Lv 20"]]},
+{"id": "arahabaki", "n": "Arahabaki", "num": "IX", "a": "Hermit, base Lv 35", "role": "Freeze and Shock", "t": "Gloomy Child", "te": "Rain, snow and pollen effects are always active.", "tf": "Comes from Sudama.", "need": "Finish Fafnir first. This one is cheap and low level, so it makes a good early win.", "s": [["Mabufu", "card"], ["Mazio", "card"], ["Insta-Heal", "card"], ["Spell Master", "card"], ["Freeze Boost", "inherit", "Lilim has it"], ["Shock Boost", "inherit", "Thunderbird has it"], ["Ambient Aid", "inherit", "Sudama learns it at Lv 20"], ["Ailment Boost", "inherit", "White Rider learns it at Lv 44"]]},
+{"id": "maria", "n": "Maria", "num": "F", "a": "Faith, base Lv 93", "role": "Self-healing", "t": "Demon’s Bite", "te": "Doubles HP restored to self.", "tf": "Comes from Ongyo-Ki (Futaba rank 10).", "need": "Kasumi rank 10. Futaba is already done. Fuse her late: she’s Lv 93 and her last skill comes at 98.", "s": [["Salvation", "own", "Has it on fusion"], ["Holy Benevolence", "own", "Has it on fusion"], ["Drain Phys", "inherit", "Abaddon learns it at Lv 80"], ["Spell Master", "card"], ["Insta-Heal", "card"], ["Regenerate 3", "inherit", "Mishaguji has it"], ["Holy Whisper", "learn", "Learned at Lv 98"], ["Holy Embrace", "learn", "Learned at Lv 96"]]},
+{"id": "arsene", "n": "Arsène", "num": "0", "a": "Fool, base Lv 1", "role": "Gun damage", "t": "Will of the Sword", "te": "Described in game as tripling Charge and Concentrate.", "tf": "Comes from Futsunushi (Morgana rank 10).", "need": "The longest trait chain here. Cybele needs Makoto at rank 10.", "s": [["Riot Gun", "card"], ["Gun Amp", "card"], ["Gun Boost", "card"], ["Trigger Happy", "inherit", "Vasuki learns it at Lv 70"], ["Apt Pupil", "inherit", "From Futsunushi"], ["Repel Phys", "gallows", "Sacrifice Kaguya at Lv 22 or Girimehkala at Lv 50, or use a Chi You card"], ["Arms Master", "card"], ["Enduring Soul", "card"]]},
+{"id": "satanael", "n": "Satanael", "num": "0", "a": "Fool, base Lv 95, NG+ only", "role": "Four-element damage", "t": "Pagan Allure", "te": "Strengthens magic skills by 50%.", "tf": "He has it already.", "need": "NG+ only. Skill cards carry over, so you can make his whole set now and use it the day you fuse him.", "s": [["Inferno", "card"], ["Diamond Dust", "card"], ["Thunder Reign", "card"], ["Panta Rhei", "card"], ["Repel Phys", "gallows", "Sacrifice Kaguya at Lv 22 or Girimehkala at Lv 50, or use a Chi You card"], ["Spell Master", "card"], ["Magic Ability", "network", "Network Fusion donor, then gallows"], ["Tyrant’s Mind", "learn", "Learned at Lv 98"]]},
+{"id": "kohryu", "n": "Kohryu", "num": "V", "a": "Hierophant, base Lv 76", "role": "Psychic damage", "t": "Universal Law", "te": "Raises Technical damage by 50%.", "tf": "He has it already.", "need": "Sojiro rank 10. Keep Universal Law on him, because Alilat needs it too.", "s": [["Psycho Force", "own", "Has it on fusion"], ["Psycho Blast", "inherit", "Shiva learns it at Lv 88"], ["Psy Amp", "learn", "Learned at Lv 80"], ["Psy Boost", "inherit", "Okuninushi learns it at Lv 55"], ["Insta-Heal", "card"], ["Repel Phys", "gallows", "Sacrifice Kaguya at Lv 22 or Girimehkala at Lv 50, or use a Chi You card"], ["Spell Master", "learn", "Learned at Lv 82"], ["Magic Ability", "network", "Network Fusion donor, then gallows"]]},
+{"id": "alilat", "n": "Alilat", "num": "III", "a": "Empress, base Lv 81", "role": "Nuclear damage", "t": "Universal Law", "te": "Raises Technical damage by 50%.", "tf": "Only Kohryu has it.", "need": "Make Kohryu first. Ardha needs Kawakami at rank 10. Make Satanael’s Diamond Dust card from a plain Alilat before you start.", "s": [["Atomic Flare", "card"], ["Cosmic Flare", "inherit", "Ardha has it"], ["Nuke Amp", "card"], ["Nuke Boost", "card"], ["Ali Dance", "inherit", "From Raoul"], ["Insta-Heal", "card"], ["Spell Master", "card"], ["Magic Ability", "network", "Network Fusion donor, then gallows"]]},
+{"id": "kaguya", "n": "Kaguya Picaro", "num": "XVIII", "a": "Moon, base Lv 25, DLC", "role": "Bless damage", "t": "Mighty Gaze", "te": "Raises magic that hits all foes by 20%.", "tf": "Comes from Orobas.", "need": "Cheap and low level. She teaches herself Repel Phys.", "s": [["Shining Arrows", "own", "Has it on fusion"], ["Bless Amp", "card"], ["Bless Boost", "card"], ["Magic Ability", "network", "Network Fusion donor, then gallows"], ["Ali Dance", "inherit", "From Raoul"], ["Insta-Heal", "card"], ["Repel Phys", "learn", "Learned at Lv 31"], ["Spell Master", "card"]]},
+{"id": "alice", "n": "Alice", "num": "XIII", "a": "Death, base Lv 83", "role": "Insta-kills", "t": "Omen", "te": "Greatly increases the chance of insta-kills.", "tf": "Comes from Sandalphon (Mishima rank 10).", "need": "Takemi and Mishima rank 10. You can fuse her at your current level.", "s": [["Maeigaon", "own", "Has it on fusion"], ["Die For Me!", "learn", "Learned at Lv 85"], ["Repel Phys", "gallows", "Sacrifice Kaguya at Lv 22 or Girimehkala at Lv 50, or use a Chi You card"], ["Spell Master", "card"], ["Curse Amp", "inherit", "Belial has it"], ["Curse Boost", "inherit", "Pale Rider learns it at Lv 55"], ["Mudo Boost", "own", "Has it on fusion"], ["Magic Ability", "network", "Network Fusion donor, then gallows"]]},
+{"id": "izanagi", "n": "Izanagi", "num": "0", "a": "Fool, base Lv 20, DLC", "role": "Party trait support", "t": "God Maker", "te": "Raises the chance of allies’ Persona traits triggering.", "tf": "He has it already.", "need": "Your video pairs him with Ryuji, whose William trait may raise allies’ physical attacks by 80%.", "s": [["Cross Slash", "own", "Has it on fusion"], ["God’s Hand", "card"], ["Ali Dance", "inherit", "From Raoul"], ["Insta-Heal", "card"], ["Apt Pupil", "inherit", "Ariadne has it"], ["Repel Phys", "gallows", "Sacrifice Kaguya at Lv 22 or Girimehkala at Lv 50, or use a Chi You card"], ["Arms Master", "card"], ["Enduring Soul", "inherit", "Koumokuten learns it at Lv 54"]]},
+{"id": "okami", "n": "Izanagi-no-Okami", "num": "XXI", "a": "World, base Lv 80, DLC", "role": "Almighty damage", "t": "Country Maker", "te": "Gets stronger as your compendium fills up.", "tf": "He has it already.", "need": "Your free copy works here. Keep filling the compendium to power his trait.", "s": [["Myriad Truths", "own", "Has it when summoned"], ["Insta-Heal", "card"], ["Repel Phys", "gallows", "Sacrifice Kaguya at Lv 22 or Girimehkala at Lv 50, or use a Chi You card"], ["Firm Stance", "card"], ["Victory Cry", "own", "Has it when summoned"], ["Magic Ability", "network", "Network Fusion donor, then gallows"], ["Almighty Amp", "network", "Network Fusion donor, then gallows"], ["Almighty Boost", "learn", "Learned at Lv 85"]]}
+];
+const G={"yoshitsune": {"t": "Yoshitsune", "s": [{"k": "get", "n": "Zaou-Gongen", "trait": "Undying Fury"},
+{"k": "lvl", "n": "Zaou-Gongen", "l": 83, "s": "Enduring Soul"},
+{"k": "get", "n": "Angel"},
+{"k": "fuse", "i": ["Zaou-Gongen", "Angel"], "r": "Yatagarasu", "t": "Undying Fury", "s": ["Enduring Soul"], "w": ""},
+{"k": "get", "n": "Raoul", "has": "Ali Dance"},
+{"k": "get", "n": "Clotho"},
+{"k": "fuse", "i": ["Raoul", "Clotho"], "r": "Okuninushi", "t": "", "s": ["Ali Dance"], "w": ""},
+{"k": "get", "n": "Shiki-Ouji"},
+{"k": "get", "n": "Arahabaki"},
+{"k": "get", "n": "Futsunushi", "has": "Apt Pupil"},
+{"k": "fuse", "i": ["Shiki-Ouji", "Arahabaki", "Okuninushi", "Yatagarasu", "Futsunushi"], "r": "Yoshitsune", "t": "Undying Fury", "s": ["Ali Dance", "Apt Pupil", "Enduring Soul"], "w": ""},
+{"k": "card", "s": "Insta-Heal"},
+{"k": "card", "s": "Arms Master"},
+{"k": "gal", "s": "Victory Cry", "n": "Izanagi-no-Okami", "l": 0}, {"k": "lvl", "n": "Yoshitsune", "l": 94, "s": "Hassou Tobi"}]}, "orpheus": {"t": "Orpheus F Picaro", "s": [{"k": "get", "n": "Lakshmi", "trait": "Wealth of Lotus"},
+{"k": "get", "n": "Arsene"},
+{"k": "fuse", "i": ["Lakshmi", "Arsene"], "r": "Unicorn", "t": "Wealth of Lotus", "s": [], "w": ""},
+{"k": "get", "n": "Kaguya"},
+{"k": "lvl", "n": "Kaguya", "l": 22, "s": "Repel Phys"},
+{"k": "fuse", "i": ["Unicorn", "Kaguya"], "r": "Thunderbird", "t": "Wealth of Lotus", "s": ["Repel Phys"], "w": ""},
+{"k": "get", "n": "Pixie"},
+{"k": "fuse", "i": ["Thunderbird", "Pixie"], "r": "Yaksini", "t": "Wealth of Lotus", "s": ["Repel Phys"], "w": ""},
+{"k": "get", "n": "Mandrake"},
+{"k": "fuse", "i": ["Yaksini", "Mandrake"], "r": "Orpheus F Picaro", "t": "Wealth of Lotus", "s": ["Repel Phys"], "w": ""},
+{"k": "card", "s": "Insta-Heal"},
+{"k": "card", "s": "Spell Master"},
+{"k": "card", "s": "Auto-Mataru"},
+{"k": "card", "s": "Auto-Maraku"},
+{"k": "card", "s": "Auto-Masuku"},
+{"k": "card", "s": "Debilitate"}]}, "fafnir": {"t": "Fafnir", "s": [{"k": "get", "n": "Sandalphon"},
+{"k": "lvl", "n": "Sandalphon", "l": 78, "s": "Repel Curse"},
+{"k": "get", "n": "Arahabaki", "trait": "Immunity"},
+{"k": "fuse", "i": ["Arahabaki", "Sandalphon"], "r": "Scathach", "t": "Immunity", "s": ["Repel Curse"], "w": ""},
+{"k": "get", "n": "Vasuki"},
+{"k": "fuse", "i": ["Scathach", "Vasuki"], "r": "Fafnir", "t": "Immunity", "s": ["Repel Curse"], "w": ""},
+{"k": "card", "s": "Charge"},
+{"k": "card", "s": "Concentrate"},
+{"k": "card", "s": "Repel Ice"},
+{"k": "card", "s": "Repel Elec"},
+{"k": "card", "s": "Repel Wind"},
+{"k": "card", "s": "Repel Psy"},
+{"k": "card", "s": "Repel Bless"}]}, "raoul": {"t": "Raoul", "s": [{"k": "get", "n": "Sudama", "trait": "Gloomy Child"},
+{"k": "lvl", "n": "Sudama", "l": 20, "s": "Ambient Aid"},
+{"k": "get", "n": "Koppa Tengu"},
+{"k": "lvl", "n": "Koppa Tengu", "l": 13, "s": "Rage Boost"},
+{"k": "fuse", "i": ["Sudama", "Koppa Tengu"], "r": "Shiisaa", "t": "Gloomy Child", "s": ["Ambient Aid", "Rage Boost"], "w": ""},
+{"k": "get", "n": "Hua Po"},
+{"k": "fuse", "i": ["Shiisaa", "Hua Po"], "r": "Makami", "t": "Gloomy Child", "s": ["Ambient Aid", "Rage Boost"], "w": ""},
+{"k": "get", "n": "Dionysus"},
+{"k": "lvl", "n": "Dionysus", "l": 73, "s": "Ailment Boost"},
+{"k": "fuse", "i": ["Makami", "Dionysus"], "r": "Raoul", "t": "Gloomy Child", "s": ["Ambient Aid", "Rage Boost", "Ailment Boost"], "w": ""},
+{"k": "card", "s": "Insta-Heal"},
+{"k": "gal", "s": "Wage War", "n": "Yaksini", "l": 0}, {"k": "gal", "s": "Repel Phys", "n": "Kaguya", "l": 22}]}, "arahabaki": {"t": "Arahabaki", "s": [{"k": "get", "n": "Sudama", "trait": "Gloomy Child"},
+{"k": "lvl", "n": "Sudama", "l": 20, "s": "Ambient Aid"},
+{"k": "get", "n": "White Rider"},
+{"k": "lvl", "n": "White Rider", "l": 44, "s": "Ailment Boost"},
+{"k": "fuse", "i": ["Sudama", "White Rider"], "r": "Lilim", "t": "Gloomy Child", "s": ["Ambient Aid", "Ailment Boost"], "w": ""},
+{"k": "get", "n": "Thunderbird", "has": "Shock Boost"},
+{"k": "fuse", "i": ["Lilim", "Thunderbird"], "r": "Arahabaki", "t": "Gloomy Child", "s": ["Freeze Boost", "Shock Boost", "Ambient Aid", "Ailment Boost"], "w": "Freeze Boost comes from Lilim, who has it already."},
+{"k": "card", "s": "Insta-Heal"},
+{"k": "card", "s": "Spell Master"},
+{"k": "card", "s": "Mabufu"},
+{"k": "card", "s": "Mazio"}]}, "maria": {"t": "Maria", "s": [{"k": "do", "t": "Get Kasumi to rank 10", "m": ["Go to Kichijoji in the daytime.", "Carry any Faith persona.", "Do this until she reaches rank 10. Maria can’t be fused before then."]}, {"k": "get", "n": "Mishaguji", "has": "Regenerate 3"},
+{"k": "get", "n": "Incubus"},
+{"k": "fuse", "i": ["Mishaguji", "Incubus"], "r": "Hecatoncheires", "t": "", "s": ["Regenerate 3"], "w": ""},
+{"k": "get", "n": "Abaddon"},
+{"k": "lvl", "n": "Abaddon", "l": 80, "s": "Drain Phys"},
+{"k": "fuse", "i": ["Hecatoncheires", "Abaddon"], "r": "Hastur", "t": "", "s": ["Regenerate 3", "Drain Phys"], "w": ""},
+{"k": "get", "n": "Black Rider"},
+{"k": "fuse", "i": ["Hastur", "Black Rider"], "r": "Vohu Manah", "t": "", "s": ["Regenerate 3", "Drain Phys"], "w": ""},
+{"k": "get", "n": "Ongyo-Ki", "trait": "Demon’s Bite"},
+{"k": "fuse", "i": ["Ongyo-Ki", "Vohu Manah"], "r": "Maria", "t": "Demon’s Bite", "s": ["Regenerate 3", "Drain Phys"], "w": ""},
+{"k": "card", "s": "Insta-Heal"},
+{"k": "card", "s": "Spell Master"},
+{"k": "lvl", "n": "Maria", "l": 96, "s": "Holy Embrace"},
+{"k": "lvl", "n": "Maria", "l": 98, "s": "Holy Whisper"}]}, "arsene": {"t": "Arsene", "s": [{"k": "get", "n": "Futsunushi", "trait": "Will of the Sword", "has": "Apt Pupil"},
+{"k": "get", "n": "Vasuki"},
+{"k": "lvl", "n": "Vasuki", "l": 70, "s": "Trigger Happy"},
+{"k": "fuse", "i": ["Futsunushi", "Vasuki"], "r": "Cybele", "t": "Will of the Sword", "s": ["Apt Pupil", "Trigger Happy"], "w": ""},
+{"k": "get", "n": "Jack-o'-Lantern"},
+{"k": "fuse", "i": ["Cybele", "Jack-o'-Lantern"], "r": "Byakko", "t": "Will of the Sword", "s": ["Apt Pupil", "Trigger Happy"], "w": ""},
+{"k": "get", "n": "Pixie"},
+{"k": "fuse", "i": ["Byakko", "Pixie"], "r": "Rakshasa", "t": "Will of the Sword", "s": ["Apt Pupil", "Trigger Happy"], "w": ""},
+{"k": "get", "n": "Jack-o'-Lantern", "again": 1}, {"k": "fuse", "i": ["Rakshasa", "Jack-o'-Lantern"], "r": "High Pixie", "t": "Will of the Sword", "s": ["Apt Pupil", "Trigger Happy"], "w": ""},
+{"k": "get", "n": "Arsene"},
+{"k": "fuse", "i": ["High Pixie", "Arsene"], "r": "Obariyon", "t": "Will of the Sword", "s": ["Apt Pupil", "Trigger Happy"], "w": ""},
+{"k": "get", "n": "Orpheus F"},
+{"k": "fuse", "i": ["Obariyon", "Orpheus F"], "r": "Arsene", "t": "Will of the Sword", "s": ["Apt Pupil", "Trigger Happy"], "w": ""},
+{"k": "card", "s": "Gun Boost"},
+{"k": "card", "s": "Gun Amp"},
+{"k": "card", "s": "Riot Gun"},
+{"k": "card", "s": "Arms Master"},
+{"k": "card", "s": "Enduring Soul"},
+{"k": "gal", "s": "Repel Phys", "n": "Kaguya", "l": 22}]}, "satanael": {"t": "Satanael", "s": [{"k": "do", "t": "Make his cards now and keep them", "m": ["Use the Skill cards list on this page.", "Make one each of Inferno, Diamond Dust, Thunder Reign, Panta Rhei and Spell Master.", "Don’t use them. Unused cards carry over into NG+."]}, {"k": "get", "n": "Kaguya"},
+{"k": "lvl", "n": "Kaguya", "l": 22, "s": "Repel Phys"},
+{"k": "do", "t": "Register Kaguya at Lv 22", "m": ["Open the compendium and register her. You’ll use her for Repel Phys in NG+."]}, {"k": "do", "t": "Register his six ingredients", "m": ["Get Arsène, Anzu, Ishtar, Satan, Lucifer and Michael at least once and register each.", "Ishtar needs Ann at rank 10. Lucifer needs Hifumi at rank 10."]}, {"k": "do", "t": "Start NG+ and reach 5/18", "m": ["Work with the Twins until they open Advanced Fusion."]}, {"k": "get", "n": "Arsene"},
+{"k": "get", "n": "Anzu"},
+{"k": "get", "n": "Ishtar"},
+{"k": "get", "n": "Satan"},
+{"k": "get", "n": "Lucifer"},
+{"k": "get", "n": "Michael"},
+{"k": "fuse", "i": ["Arsene", "Anzu", "Ishtar", "Satan", "Lucifer", "Michael"], "r": "Satanael", "t": "Pagan Allure", "s": [], "w": ""},
+{"k": "card", "s": "Inferno"},
+{"k": "card", "s": "Diamond Dust"},
+{"k": "card", "s": "Thunder Reign"},
+{"k": "card", "s": "Panta Rhei"},
+{"k": "card", "s": "Spell Master"},
+{"k": "gal", "s": "Repel Phys", "n": "Kaguya", "l": 22}, {"k": "net", "s": "Magic Ability"},
+{"k": "lvl", "n": "Satanael", "l": 98, "s": "Tyrant’s Mind"}]}, "kohryu": {"t": "Kohryu", "s": [{"k": "do", "t": "Get Sojiro to rank 10", "m": ["See him at Leblanc in the evening. Kohryu can’t be fused before then."]}, {"k": "get", "n": "Shiva"},
+{"k": "lvl", "n": "Shiva", "l": 88, "s": "Psycho Blast"},
+{"k": "get", "n": "Succubus"},
+{"k": "fuse", "i": ["Shiva", "Succubus"], "r": "Raoul", "t": "", "s": ["Psycho Blast"], "w": "This Raoul is only a stepping stone. Don’t register him."},
+{"k": "get", "n": "Unicorn"},
+{"k": "fuse", "i": ["Raoul", "Unicorn"], "r": "Seiryu", "t": "", "s": ["Psycho Blast"], "w": ""},
+{"k": "get", "n": "Okuninushi"},
+{"k": "lvl", "n": "Okuninushi", "l": 55, "s": "Psy Boost"},
+{"k": "get", "n": "Fuu-Ki"},
+{"k": "fuse", "i": ["Okuninushi", "Fuu-Ki"], "r": "Byakko", "t": "", "s": ["Psy Boost"], "w": ""},
+{"k": "get", "n": "Suzaku"},
+{"k": "get", "n": "Genbu"},
+{"k": "fuse", "i": ["Seiryu", "Byakko", "Suzaku", "Genbu"], "r": "Kohryu", "t": "Universal Law", "s": ["Psycho Blast", "Psy Boost"], "w": ""},
+{"k": "lvl", "n": "Kohryu", "l": 80, "s": "Psy Amp"},
+{"k": "lvl", "n": "Kohryu", "l": 82, "s": "Spell Master"},
+{"k": "card", "s": "Insta-Heal"},
+{"k": "gal", "s": "Repel Phys", "n": "Kaguya", "l": 22}, {"k": "net", "s": "Magic Ability"}]}, "alilat": {"t": "Alilat", "s": [{"k": "get", "n": "Raoul", "has": "Ali Dance"},
+{"k": "get", "n": "Belphegor"},
+{"k": "fuse", "i": ["Raoul", "Belphegor"], "r": "Kali", "t": "", "s": ["Ali Dance"], "w": ""},
+{"k": "get", "n": "Ardha", "has": "Cosmic Flare"},
+{"k": "fuse", "i": ["Ardha", "Kali"], "r": "Cu Chulainn", "t": "", "s": ["Cosmic Flare", "Ali Dance"], "w": ""},
+{"k": "get", "n": "Kohryu", "trait": "Universal Law"},
+{"k": "fuse", "i": ["Kohryu", "Cu Chulainn"], "r": "Alilat", "t": "Universal Law", "s": ["Cosmic Flare", "Ali Dance"], "w": ""},
+{"k": "card", "s": "Insta-Heal"},
+{"k": "card", "s": "Spell Master"},
+{"k": "card", "s": "Nuke Boost"},
+{"k": "card", "s": "Nuke Amp"},
+{"k": "card", "s": "Atomic Flare"},
+{"k": "net", "s": "Magic Ability"}]}, "kaguya": {"t": "Kaguya Picaro", "s": [{"k": "get", "n": "Raoul", "has": "Ali Dance"},
+{"k": "get", "n": "Agathion"},
+{"k": "fuse", "i": ["Raoul", "Agathion"], "r": "Girimehkala", "t": "", "s": ["Ali Dance"], "w": ""},
+{"k": "get", "n": "Orobas", "trait": "Mighty Gaze"},
+{"k": "fuse", "i": ["Girimehkala", "Orobas"], "r": "Kikuri-Hime", "t": "Mighty Gaze", "s": ["Ali Dance"], "w": ""},
+{"k": "get", "n": "Obariyon"},
+{"k": "fuse", "i": ["Kikuri-Hime", "Obariyon"], "r": "Kaguya Picaro", "t": "Mighty Gaze", "s": ["Ali Dance"], "w": ""},
+{"k": "lvl", "n": "Kaguya Picaro", "l": 31, "s": "Repel Phys"},
+{"k": "card", "s": "Insta-Heal"},
+{"k": "card", "s": "Spell Master"},
+{"k": "card", "s": "Bless Boost"},
+{"k": "card", "s": "Bless Amp"},
+{"k": "net", "s": "Magic Ability"}]}, "alice": {"t": "Alice", "s": [{"k": "get", "n": "Sandalphon", "trait": "Omen"},
+{"k": "get", "n": "Power"},
+{"k": "fuse", "i": ["Sandalphon", "Power"], "r": "Nebiros", "t": "Omen", "s": [], "w": ""},
+{"k": "get", "n": "Pale Rider"},
+{"k": "lvl", "n": "Pale Rider", "l": 55, "s": "Curse Boost"},
+{"k": "get", "n": "Norn"},
+{"k": "fuse", "i": ["Pale Rider", "Norn"], "r": "Hastur", "t": "", "s": ["Curse Boost"], "w": ""},
+{"k": "get", "n": "Lakshmi"},
+{"k": "fuse", "i": ["Hastur", "Lakshmi"], "r": "Belial", "t": "", "s": ["Curse Boost"], "w": ""},
+{"k": "fuse", "i": ["Belial", "Nebiros"], "r": "Alice", "t": "Omen", "s": ["Curse Amp", "Curse Boost"], "w": "Curse Amp comes from Belial, who has it already."},
+{"k": "lvl", "n": "Alice", "l": 85, "s": "Die For Me!"},
+{"k": "card", "s": "Spell Master"},
+{"k": "gal", "s": "Repel Phys", "n": "Kaguya", "l": 22}, {"k": "net", "s": "Magic Ability"}]}, "izanagi": {"t": "Izanagi", "s": [{"k": "get", "n": "Raoul", "has": "Ali Dance"},
+{"k": "get", "n": "Ariadne", "has": "Apt Pupil"},
+{"k": "fuse", "i": ["Raoul", "Ariadne"], "r": "Okuninushi", "t": "", "s": ["Ali Dance", "Apt Pupil"], "w": ""},
+{"k": "get", "n": "Koumokuten"},
+{"k": "lvl", "n": "Koumokuten", "l": 54, "s": "Enduring Soul"},
+{"k": "fuse", "i": ["Okuninushi", "Koumokuten"], "r": "Yamata-no-Orochi", "t": "", "s": ["Ali Dance", "Apt Pupil", "Enduring Soul"], "w": ""},
+{"k": "get", "n": "Bicorn"},
+{"k": "fuse", "i": ["Yamata-no-Orochi", "Bicorn"], "r": "Thoth", "t": "", "s": ["Ali Dance", "Apt Pupil", "Enduring Soul"], "w": ""},
+{"k": "get", "n": "Pixie"},
+{"k": "fuse", "i": ["Thoth", "Pixie"], "r": "Izanagi", "t": "God Maker", "s": ["Ali Dance", "Apt Pupil", "Enduring Soul"], "w": ""},
+{"k": "card", "s": "Insta-Heal"},
+{"k": "card", "s": "Arms Master"},
+{"k": "card", "s": "God’s Hand"},
+{"k": "gal", "s": "Repel Phys", "n": "Kaguya", "l": 22}]}, "okami": {"t": "Izanagi-no-Okami", "s": [{"k": "get", "n": "Izanagi-no-Okami", "trait": "Country Maker", "has": "Myriad Truths and Victory Cry"},
+{"k": "lvl", "n": "Izanagi-no-Okami", "l": 85, "s": "Almighty Boost"},
+{"k": "card", "s": "Insta-Heal"},
+{"k": "card", "s": "Firm Stance"},
+{"k": "gal", "s": "Repel Phys", "n": "Kaguya", "l": 22}, {"k": "net", "s": "Magic Ability"},
+{"k": "net", "s": "Almighty Amp"}]}};
+// persona: [arcana, level, DLC, recipes, confidant needed at rank 10]
+const PR={"Satanael": ["Fool", 95, 0, [["Arsene", "Anzu", "Ishtar", "Satan", "Lucifer", "Michael"]],
+""],
+"Michael": ["Judgement", 87, 0, [["Gabriel", "Raphael", "Uriel"]],
+""],
+"Uriel": ["Justice", 81, 0, [["Alilat", "Forneus"], ["Hastur", "Moloch"]],
+""],
+"Moloch": ["Hanged", 60, 0, [["Hariti", "Seiryu"], ["Horus", "Melchizedek"]],
+""],
+"Melchizedek": ["Justice", 58, 0, [["Atropos", "Queen Mab"], ["Hariti", "Queen Mab"]],
+""],
+"Queen Mab": ["Magician", 43, 0, [["Jikokuten", "Thunderbird"], ["Mothman", "Rakshasa"]],
+""],
+"Rakshasa": ["Strength", 24, 0, [["Jikokuten", "Shiki-Ouji"], ["Fuu-Ki", "Sudama"]],
+""],
+"Sudama": ["Hermit", 17, 0, [["Mokoi", "Nekomata"], ["Jack Frost", "Matador"]],
+""],
+"Matador": ["Death", 17, 0, [["Jack Frost", "Obariyon"], ["Ame-no-Uzume", "Kelpie"]],
+""],
+"Kelpie": ["Strength", 6, 0, [["Arsene", "Mandrake"], ["Bicorn", "Mandrake"]],
+""],
+"Mandrake": ["Death", 3, 0, [["Arsene", "Jack-o'-Lantern"], ["Matador", "Mokoi"]],
+""],
+"Mokoi": ["Death", 9, 0, [["Arsene", "Cait Sith"], ["Arsene", "Kelpie"]],
+""],
+"Arsene": ["Fool", 1, 0, [],
+""],
+"Cait Sith": ["Magician", 5, 0, [["Mandrake", "Silky"], ["Pixie", "Succubus"]],
+""],
+"Succubus": ["Moon", 7, 0, [["Agathion", "Arsene"], ["Incubus", "Pixie"]],
+""],
+"Pixie": ["Lovers", 2, 0, [["Ame-no-Uzume", "Saki Mitama"]],
+""],
+"Saki Mitama": ["Lovers", 6, 0, [["Bicorn", "Jack-o'-Lantern"], ["Bicorn", "Cait Sith"]],
+""],
+"Bicorn": ["Hermit", 4, 0, [["Jack-o'-Lantern", "Mandrake"], ["Ippon-Datara", "Koropokkuru"]],
+""],
+"Koropokkuru": ["Hermit", 9, 0, [["Cait Sith", "Mandrake"], ["Agathion", "Kelpie"]],
+""],
+"Agathion": ["Chariot", 3, 0, [["Arsene", "Pixie"], ["Shiki-Ouji", "Slime"]],
+""],
+"Slime": ["Chariot", 10, 0, [["Bicorn", "Pixie"], ["Arsene", "Saki Mitama"]],
+""],
+"Shiki-Ouji": ["Chariot", 18, 0, [["Ame-no-Uzume", "Obariyon"], ["Cait Sith", "Makami"]],
+""],
+"Makami": ["Temperance", 15, 0, [["Apsaras", "Jack Frost"], ["Ame-no-Uzume", "Mokoi"]],
+""],
+"Ame-no-Uzume": ["Lovers", 13, 0, [["Cait Sith", "Succubus"], ["Cait Sith", "Koropokkuru"]],
+""],
+"Jack Frost": ["Magician", 11, 0, [["Kelpie", "Succubus"], ["Saki Mitama", "Succubus"]],
+""],
+"Apsaras": ["Priestess", 11, 0, [["Bicorn", "Obariyon"], ["Jack-o'-Lantern", "Slime"]],
+""],
+"Jack-o'-Lantern": ["Magician", 2, 0, [["Cait Sith", "Jack Frost"]],
+""],
+"Obariyon": ["Fool", 8, 0, [["Jack-o'-Lantern", "Kelpie"], ["Cait Sith", "Kelpie"]],
+""],
+"Ippon-Datara": ["Hermit", 13, 0, [["Jack Frost", "Mokoi"], ["Agathion", "Shiisaa"]],
+""],
+"Shiisaa": ["Strength", 15, 0, [["Genbu", "Saki Mitama"], ["Koropokkuru", "Mandrake"]],
+""],
+"Genbu": ["Temperance", 7, 0, [["Agathion", "Pixie"], ["Mandrake", "Pixie"]],
+""],
+"Incubus": ["Devil", 5, 0, [["Jack-o'-Lantern", "Pixie"], ["Agathion", "Mandrake"]],
+""],
+"Silky": ["Priestess", 6, 0, [["Agathion", "Jack-o'-Lantern"], ["Arsene", "Bicorn"]],
+""],
+"Nekomata": ["Magician", 17, 0, [["Angel", "Ippon-Datara"], ["Shiisaa", "Succubus"]],
+""],
+"Angel": ["Justice", 9, 0, [["Arsene", "Succubus"], ["Obariyon", "Succubus"]],
+""],
+"Fuu-Ki": ["Star", 23, 0, [["Hua Po", "Ippon-Datara"], ["Archangel", "Obariyon"]],
+""],
+"Archangel": ["Justice", 14, 0, [["Hua Po", "Kodama"], ["Obariyon", "Onmoraki"]],
+""],
+"Onmoraki": ["Moon", 12, 0, [["Obariyon", "Silky"], ["Agathion", "Kodama"]],
+""],
+"Kodama": ["Star", 11, 0, [["Angel", "Arsene"], ["Agathion", "Berith"]],
+""],
+"Berith": ["Hierophant", 9, 0, [["Incubus", "Jack-o'-Lantern"], ["Agathion", "Silky"]],
+""],
+"Hua Po": ["Hanged", 9, 0, [["Genbu", "Mandrake"], ["Berith", "Incubus"]],
+""],
+"Jikokuten": ["Temperance", 22, 0, [["Ame-no-Uzume", "Matador"], ["Black Ooze", "Kushi Mitama"]],
+""],
+"Kushi Mitama": ["Councillor", 12, 0, [["Hua Po", "Pixie"], ["Berith", "Bicorn"]],
+""],
+"Black Ooze": ["Moon", 18, 0, [["Archangel", "Shiki-Ouji"], ["High Pixie", "Shiki-Ouji"]],
+""],
+"High Pixie": ["Fool", 16, 0, [["Jack Frost", "Shiisaa"], ["Angel", "Matador"]],
+""],
+"Mothman": ["Moon", 33, 0, [["Choronzon", "Nigi Mitama"], ["Leanan Sidhe", "Lilim"]],
+""],
+"Lilim": ["Devil", 32, 0, [["Ara Mitama", "Naga"], ["Kin-Ki", "Kurama Tengu"]],
+""],
+"Kurama Tengu": ["Hermit", 31, 0, [["Choronzon", "Nue"], ["Kin-Ki", "Rakshasa"]],
+""],
+"Kin-Ki": ["Chariot", 25, 0, [["Leanan Sidhe", "Sudama"], ["Nue", "Orobas"]],
+""],
+"Orobas": ["Hierophant", 17, 0, [["Apsaras", "Succubus"], ["Onmoraki", "Silky"]],
+""],
+"Nue": ["Death", 20, 0, [["Nekomata", "Orobas"], ["Leanan Sidhe", "Shiisaa"]],
+""],
+"Leanan Sidhe": ["Lovers", 19, 0, [["Koropokkuru", "Nekomata"], ["Eligor", "Kodama"]],
+""],
+"Eligor": ["Emperor", 16, 0, [["Angel", "Jack-o'-Lantern"], ["Angel", "Cait Sith"]],
+""],
+"Choronzon": ["Magician", 28, 0, [["Isis", "Nue"], ["Lamia", "Phoenix"]],
+""],
+"Phoenix": ["Faith", 21, 0, [["Kodama", "Pixie"], ["Bicorn", "Kushi Mitama"]],
+""],
+"Lamia": ["Empress", 26, 0, [["Sui-Ki", "Suzaku"], ["Nigi Mitama", "Oni"]],
+""],
+"Oni": ["Strength", 20, 0, [["Ame-no-Uzume", "Orobas"], ["Ippon-Datara", "Matador"]],
+""],
+"Nigi Mitama": ["Councillor", 22, 0, [["Angel", "Shiisaa"], ["Inugami", "Onmoraki"]],
+""],
+"Inugami": ["Hanged", 14, 0, [["Angel", "Berith"], ["Koppa Tengu", "Mokoi"]],
+""],
+"Koppa Tengu": ["Temperance", 11, 0, [["Hua Po", "Kelpie"], ["Koropokkuru", "Silky"]],
+""],
+"Suzaku": ["Sun", 16, 0, [["Agathion", "Kushi Mitama"], ["Berith", "Hua Po"]],
+""],
+"Sui-Ki": ["Moon", 24, 0, [["Oni", "Suzaku"], ["Matador", "Orthrus"]],
+""],
+"Orthrus": ["Hanged", 21, 0, [["Koppa Tengu", "Matador"], ["Archangel", "Suzaku"]],
+""],
+"Isis": ["Priestess", 26, 0, [["Jack Frost", "Kodama"], ["Incubus", "Sudama"]],
+""],
+"Naga": ["Hermit", 24, 0, [["Matador", "Nekomata"], ["Apsaras", "Fuu-Ki"]],
+""],
+"Ara Mitama": ["Chariot", 30, 0, [["Choronzon", "Jikokuten"], ["Andras", "Sui-Ki"]],
+""],
+"Andras": ["Devil", 27, 0, [["Cait Sith", "Saki Mitama"], ["Kelpie", "Silky"]],
+""],
+"Thunderbird": ["Sun", 34, 0, [["Nigi Mitama", "Slime"], ["Onmoraki", "Phoenix"]],
+""],
+"Hariti": ["Empress", 40, 0, [["Fuu-Ki", "Principality"], ["Decarabia", "Oni"]],
+""],
+"Decarabia": ["Councillor", 32, 0, [["Black Ooze", "Take-Minakata"], ["Orthrus", "Sui-Ki"]],
+""],
+"Take-Minakata": ["Hanged", 26, 0, [["Jikokuten", "Nue"], ["Nigi Mitama", "Yaksini"]],
+""],
+"Yaksini": ["Empress", 20, 0, [["Hua Po", "Jack-o'-Lantern"], ["Cait Sith", "Hua Po"]],
+""],
+"Principality": ["Justice", 29, 0, [["High Pixie", "Onmoraki"], ["Kushi Mitama", "Orobas"]],
+""],
+"Atropos": ["Fortune", 39, 0, [["Anubis", "Kaiwan"], ["Belphegor", "Mitra"]],
+""],
+"Mitra": ["Temperance", 33, 0, [["Fuu-Ki", "Phoenix"], ["Kin-Ki", "Leanan Sidhe"]],
+""],
+"Belphegor": ["Tower", 37, 0, [["Arsene", "Hua Po"], ["Kushi Mitama", "Pixie"]],
+""],
+"Kaiwan": ["Star", 36, 0, [["Clotho", "Nue"], ["Nigi Mitama", "Take-Minakata"]],
+""],
+"Clotho": ["Fortune", 27, 0, [["Pixie", "Silky"], ["Saki Mitama", "Silky"]],
+""],
+"Anubis": ["Judgement", 34, 0, [["Angel", "Pixie"], ["Angel", "Saki Mitama"]],
+""],
+"Horus": ["Sun", 47, 0, [["Barong", "Lachesis"], ["Fortuna", "Girimehkala"]],
+""],
+"Girimehkala": ["Moon", 43, 0, [["Ara Mitama", "Kaiwan"], ["Kaiwan", "Zouchouten"]],
+""],
+"Zouchouten": ["Strength", 31, 0, [["Choronzon", "Phoenix"], ["Kurama Tengu", "Matador"]],
+""],
+"Fortuna": ["Fortune", 46, 0, [["Byakko", "Red Rider"], ["Ananta", "Yurlungur"]],
+""],
+"Yurlungur": ["Sun", 43, 0, [["Belphegor", "Power"], ["Girimehkala", "Lachesis"]],
+""],
+"Lachesis": ["Fortune", 35, 0, [["Anzu", "Thoth"], ["Belphegor", "Kin-Ki"]],
+""],
+"Thoth": ["Emperor", 36, 0, [["Jikokuten", "Principality"], ["Nigi Mitama", "Principality"]],
+""],
+"Anzu": ["Hierophant", 25, 0, [["Black Ooze", "Matador"], ["Nue", "Shiisaa"]],
+""],
+"Power": ["Justice", 41, 0, [["Lachesis", "Sandman"], ["Anubis", "Isis"]],
+""],
+"Sandman": ["Magician", 23, 0, [["Black Ooze", "Leanan Sidhe"], ["Onmoraki", "Rakshasa"]],
+""],
+"Ananta": ["Councillor", 44, 0, [["Kaiwan", "Pisaca"], ["Ara Mitama", "Lachesis"]],
+""],
+"Pisaca": ["Death", 28, 0, [["Orobas", "Sandman"], ["High Pixie", "Rakshasa"]],
+""],
+"Red Rider": ["Tower", 41, 0, [["Hariti", "Thunderbird"], ["Decarabia", "Kushinada"]],
+""],
+"Kushinada": ["Lovers", 42, 0, [["Eligor", "Nigi Mitama"], ["Phoenix", "Shiki-Ouji"]],
+""],
+"Byakko": ["Temperance", 45, 0, [["Hecatoncheires", "Rakshasa"], ["Fuu-Ki", "Girimehkala"]],
+""],
+"Hecatoncheires": ["Hanged", 42, 0, [["Andras", "Anzu"], ["Decarabia", "Yaksini"]],
+""],
+"Barong": ["Emperor", 52, 0, [["Thunderbird", "Unicorn"], ["Principality", "Queen Mab"]],
+""],
+"Unicorn": ["Faith", 39, 0, [["Jikokuten", "Yaksini"], ["Fuu-Ki", "Leanan Sidhe"]],
+""],
+"Seiryu": ["Councillor", 62, 0, [["Chernobog", "Garuda"], ["Lilith", "Raja Naga"]],
+""],
+"Raja Naga": ["Temperance", 55, 0, [["Barong", "Legion"], ["Kaiwan", "Okuninushi"]],
+""],
+"Okuninushi": ["Faith", 54, 0, [["Kaiwan", "Kushinada"], ["Queen Mab", "Thoth"]],
+""],
+"Legion": ["Fool", 38, 0, [["Anubis", "Sui-Ki"], ["Choronzon", "Zouchouten"]],
+""],
+"Lilith": ["Moon", 60, 0, [["Rangda", "Seiryu"], ["Baphomet", "Skadi"]],
+""],
+"Skadi": ["Priestess", 53, 0, [["Garuda", "Rangda"], ["Dakini", "Jatayu"]],
+""],
+"Jatayu": ["Hanged", 51, 0, [["Power", "Yurlungur"], ["Ananta", "Hariti"]],
+""],
+"Dakini": ["Empress", 50, 0, [["Byakko", "Lachesis"], ["Kushinada", "Mithras"]],
+""],
+"Mithras": ["Sun", 39, 0, [["Lachesis", "Mothman"], ["Decarabia", "Kaiwan"]],
+""],
+"Rangda": ["Magician", 48, 0, [["Pazuzu", "Red Rider"], ["Fortuna", "Kikuri-Hime"]],
+""],
+"Kikuri-Hime": ["Priestess", 40, 0, [["Lamia", "Take-Minakata"], ["Choronzon", "Kin-Ki"]],
+""],
+"Pazuzu": ["Devil", 45, 0, [["Kurama Tengu", "Thunderbird"], ["Ara Mitama", "Arahabaki"]],
+""],
+"Arahabaki": ["Hermit", 35, 0, [["Isis", "Kaiwan"], ["Rakshasa", "White Rider"]],
+""],
+"White Rider": ["Chariot", 38, 0, [["Lilim", "Pisaca"], ["Andras", "Mothman"]],
+""],
+"Garuda": ["Star", 52, 0, [["Belphegor", "Thoth"], ["Atropos", "Thunderbird"]],
+""],
+"Baphomet": ["Devil", 58, 0, [["Kushinada", "Rangda"], ["Jatayu", "Unicorn"]],
+""],
+"Chernobog": ["Death", 62, 0, [["Melchizedek", "Sarasvati"], ["Moloch", "Sarasvati"]],
+""],
+"Sarasvati": ["Priestess", 50, 0, [["Kumbhanda", "Legion"], ["Arahabaki", "Pazuzu"]],
+""],
+"Kumbhanda": ["Hermit", 42, 0, [["Belphegor", "Mothman"], ["Lilim", "Mithras"]],
+""],
+"Hastur": ["Star", 84, 0, [["Ganesha", "Norn"], ["Cerberus", "Dakini"]],
+""],
+"Cerberus": ["Chariot", 55, 0, [["Horus", "Skadi"], ["Baphomet", "Girimehkala"]],
+""],
+"Norn": ["Fortune", 52, 0, [["Kushinada", "Sarasvati"], ["Barong", "Daisoujou"]],
+""],
+"Daisoujou": ["Hierophant", 40, 0, [["Isis", "Sui-Ki"], ["Andras", "Sandman"]],
+""],
+"Ganesha": ["Sun", 53, 0, [["Hecatoncheires", "Mishaguji"], ["Dakini", "Pazuzu"]],
+""],
+"Mishaguji": ["Hierophant", 52, 0, [["Lachesis", "Pazuzu"], ["Hecatoncheires", "Mithras"]],
+""],
+"Forneus": ["Magician", 63, 0, [["Fortuna", "Sarasvati"], ["Byakko", "Ganesha"]],
+""],
+"Alilat": ["Empress", 81, 0, [["Hanuman", "Seiryu"], ["Lilith", "Quetzalcoatl"]],
+""],
+"Quetzalcoatl": ["Sun", 66, 0, [["Fortuna", "Lilith"], ["Garuda", "Raja Naga"]],
+""],
+"Hanuman": ["Strength", 64, 0, [["Fortuna", "Kushinada"], ["Daisoujou", "Narcissus"]],
+""],
+"Narcissus": ["Lovers", 48, 0, [["Kumbhanda", "Queen Mab"], ["Girimehkala", "Queen Mab"]],
+""],
+"Raphael": ["Lovers", 78, 0, [["Forneus", "Koumokuten"], ["Garuda", "King Frost"]],
+""],
+"King Frost": ["Emperor", 61, 0, [["Fortuna", "Melchizedek"], ["Sarasvati", "Titania"]],
+""],
+"Titania": ["Empress", 56, 0, [["Ganesha", "Narcissus"], ["Fortuna", "Raja Naga"]],
+""],
+"Koumokuten": ["Hermit", 49, 0, [["Girimehkala", "Red Rider"], ["Byakko", "Unicorn"]],
+""],
+"Gabriel": ["Temperance", 77, 0, [["Pale Rider", "Parvati"], ["Chernobog", "Narcissus"]],
+""],
+"Parvati": ["Lovers", 56, 0, [["Ananta", "Barong"], ["Koumokuten", "Rangda"]],
+""],
+"Pale Rider": ["Death", 54, 0, [["Lilim", "Rakshasa"], ["Andras", "Zouchouten"]],
+""],
+"Lucifer": ["Star", 93, 0, [["Anubis", "Ananta", "Trumpeter", "Michael", "Metatron", "Satan"]],
+"Hifumi"],
+"Satan": ["Judgement", 92, 0, [["Maria", "Ongyo-Ki"]],
+""],
+"Ongyo-Ki": ["Hermit", 89, 0, [["Kin-Ki", "Sui-Ki", "Fuu-Ki"]],
+"Futaba"],
+"Maria": ["Faith", 93, 0, [],
+"Kasumi"],
+"Metatron": ["Justice", 89, 0, [["Principality", "Power", "Dominion", "Melchizedek", "Sandalphon", "Michael"]],
+""],
+"Sandalphon": ["Moon", 75, 0, [["Chimera", "Quetzalcoatl"], ["Surt", "Yatagarasu"]],
+"Mishima"],
+"Yatagarasu": ["Councillor", 57, 0, [["Byakko", "Girimehkala"], ["Daisoujou", "Koumokuten"]],
+""],
+"Surt": ["Magician", 83, 0, [["Byakhee", "Parvati"], ["Atavaka", "Kali"]],
+""],
+"Kali": ["Empress", 63, 0, [["Ganesha", "Lilith"], ["King Frost", "Skadi"]],
+""],
+"Atavaka": ["Faith", 65, 0, [["Garuda", "Parvati"], ["Byakko", "Kali"]],
+""],
+"Byakhee": ["Moon", 70, 0, [["Forneus", "Yatagarasu"], ["Chernobog", "Moloch"]],
+""],
+"Chimera": ["Strength", 74, 0, [["Atavaka", "Forneus"], ["Chernobog", "Loa"]],
+""],
+"Loa": ["Hermit", 70, 0, [["Ganesha", "Pazuzu"], ["Byakko", "Okuninushi"]],
+""],
+"Dominion": ["Justice", 68, 0, [["Dakini", "Oberon"], ["King Frost", "Titania"]],
+""],
+"Oberon": ["Emperor", 66, 0, [["Black Rider", "Kali"], ["Dominion", "Raja Naga"]],
+""],
+"Black Rider": ["Tower", 59, 0, [["Barong", "Valkyrie"], ["Kushinada", "Okuninushi"]],
+""],
+"Valkyrie": ["Strength", 44, 0, [["Anubis", "Choronzon"], ["Ara Mitama", "Mitra"]],
+""],
+"Trumpeter": ["Judgement", 59, 0, [["White Rider", "Red Rider", "Black Rider", "Pale Rider"]],
+""],
+"Ishtar": ["Lovers", 85, 0, [["Abaddon", "Belial"], ["Alilat", "Uriel"]],
+"Ann"],
+"Belial": ["Devil", 82, 0, [["Cu Chulainn", "Macabre"], ["Chimera", "Scathach"]],
+""],
+"Scathach": ["Priestess", 77, 0, [["Barong", "Okuninushi"], ["Ganesha", "Pale Rider"]],
+""],
+"Macabre": ["Hanged", 73, 0, [["Kali", "Yatagarasu"], ["Parvati", "Yamata-no-Orochi"]],
+""],
+"Yamata-no-Orochi": ["Judgement", 64, 0, [["Belphegor", "Kurama Tengu"], ["Kushinada", "Lamia"]],
+""],
+"Cu Chulainn": ["Faith", 76, 0, [["Oberon", "Thor"], ["Bishamonten", "Yamata-no-Orochi"]],
+""],
+"Bishamonten": ["Hierophant", 67, 0, [["Ganesha", "Jatayu"], ["Baphomet", "Fortuna"]],
+""],
+"Thor": ["Chariot", 64, 0, [["Barong", "Melchizedek"], ["Atavaka", "Pazuzu"]],
+""],
+"Abaddon": ["Judgement", 75, 0, [["Parvati", "Throne"], ["Black Rider", "Loa"]],
+""],
+"Throne": ["Justice", 72, 0, [["Bishamonten", "Dionysus"], ["Nebiros", "Oberon"]],
+""],
+"Nebiros": ["Devil", 74, 0, [["King Frost", "Raja Naga"], ["Atavaka", "Jatayu"]],
+""],
+"Dionysus": ["Councillor", 71, 0, [["Garuda", "Mot"], ["Byakhee", "Raja Naga"]],
+""],
+"Mot": ["Death", 72, 0, [["Atavaka", "Mara"], ["Hanuman", "Nebiros"]],
+""],
+"Mara": ["Tower", 73, 0, [["Parvati", "Seiryu"], ["Bishamonten", "Garuda"]],
+""],
+"Vasuki": ["Star", 68, 0, [["Naga", "Ananta", "Raja Naga"]],
+""],
+"Ariadne": ["Fortune", 30, 1, [["Anubis", "Phoenix"], ["Nigi Mitama", "Thunderbird"]],
+""],
+"Magatsu-Izanagi Picaro": ["Tower", 48, 1, [["Kaiwan", "Mishaguji"], ["Dakini", "Mithras"]],
+""],
+"Yoshitsune": ["Tower", 87, 0, [["Shiki-Ouji", "Arahabaki", "Okuninushi", "Yatagarasu", "Futsunushi"]],
+""],
+"Futsunushi": ["Magician", 86, 0, [["Fafnir", "Uriel"]],
+"Morgana"],
+"Fafnir": ["Hermit", 86, 0, [["Nebiros", "Quetzalcoatl"], ["Gabriel", "Yamata-no-Orochi"]],
+""],
+"Ariadne Picaro": ["Fortune", 42, 1, [["Ananta", "Thunderbird"], ["Red Rider", "White Rider"]],
+""],
+"Orpheus F Picaro": ["Fool", 13, 1, [["Koppa Tengu", "Kushi Mitama"], ["Archangel", "Mokoi"]],
+""],
+"Shiva": ["Judgement", 82, 0, [["Barong", "Rangda"]],
+""],
+"Ardha": ["Temperance", 84, 0, [["Shiva", "Parvati"]],
+"Kawakami"],
+"Alice": ["Death", 83, 0, [["Belial", "Nebiros"]],
+"Takemi"],
+"Kohryu": ["Hierophant", 76, 0, [["Seiryu", "Byakko", "Suzaku", "Genbu"]],
+"Sojiro"],
+"Orpheus F": ["Fool", 11, 1, [["Incubus", "Koppa Tengu"], ["Jack Frost", "Kelpie"]],
+""],
+"Raoul": ["Fool", 76, 1, [["Daisoujou", "Valkyrie"], ["Narcissus", "Thoth"]],
+""],
+"Lakshmi": ["Fortune", 69, 0, [["Dionysus", "Ganesha"], ["Byakhee", "Titania"]],
+"Chihaya"],
+"Tsukiyomi Picaro": ["Moon", 55, 1, [["Queen Mab", "Yatagarasu"], ["Baphomet", "Kushinada"]],
+""],
+"Zaou-Gongen": ["Strength", 80, 0, [["Atavaka", "Surt"], ["Chernobog", "Fafnir"]],
+"the Twins"],
+"Athena Picaro": ["Chariot", 50, 1, [["Mithras", "Skadi"], ["Byakko", "Rangda"]],
+""],
+"Kaguya Picaro": ["Moon", 25, 1, [["Fuu-Ki", "Kin-Ki"], ["Orthrus", "Pisaca"]],
+""],
+"Kaguya": ["Moon", 16, 1, [["Archangel", "Slime"], ["Kodama", "Shiisaa"]],
+""],
+"Izanagi-no-Okami": ["World", 80, 1, [["Yamata-no-Orochi", "Throne", "Inugami", "Raja Naga", "Barong", "Norn"]],
+""],
+"Messiah Picaro": ["Judgement", 90, 1, [["Cu Chulainn", "Fafnir"], ["Fafnir", "Siegfried"]],
+""],
+"Siegfried": ["Faith", 84, 0, [["Alilat", "Chimera"], ["Dionysus", "Fafnir"]],
+""]};
+// card: [source persona, alarm?, alternative]
+const C={'Insta-Heal':['Messiah Picaro',0],'Firm Stance':['Messiah Picaro',1],'Repel Phys':['Chi You',0,'Easier: gallows from Kaguya Lv 22 or Girimehkala Lv 50'],'Spell Master':['Tsukiyomi Picaro',0],'Arms Master':['Tsukiyomi Picaro',1],'Enduring Soul':['Orpheus F Picaro',1],'God’s Hand':['Cerberus',1],'Riot Gun':['Cu Chulainn',1],'Gun Amp':['White Rider',1],'Gun Boost':['White Rider',0],'Bless Amp':['Power',1],'Bless Boost':['Power',0],'Atomic Flare':['Bishamonten',1],'Nuke Amp':['Mithras',1],'Nuke Boost':['Mithras',0],'Inferno':['Surt',1],'Diamond Dust':['Alilat',1,'Use a plain Alilat'],'Thunder Reign':['Dionysus',1],'Panta Rhei':['Quetzalcoatl',1],'Mabufu':['Koropokkuru',1],'Mazio':['Agathion',1],'Charge':['Athena Picaro',0],'Concentrate':['Athena Picaro',1,'Or negotiate with the Alilat shadow'],'Repel Ice':['Parvati',1],'Repel Elec':['Mot',1],'Repel Wind':['Byakhee',1],'Repel Psy':['Kali',1],'Repel Bless':['Raphael',1],'Debilitate':['Magatsu-Izanagi Picaro',1,'Or negotiate with the Dionysus shadow'],'Auto-Mataru':['Ariadne Picaro',0],'Auto-Maraku':['Ariadne Picaro',1],'Auto-Masuku':['Jatayu',1]};
+const how=k=>{const c=C[k];return c[0]?`Itemize ${c[0]} ${c[1]?'during an <span class="al">alarm</span>':'with no alarm'}${c[2]?'. '+c[2]:''}`:c[2]};
+const PREP=['Check that the DLC personas are in your compendium: Izanagi, Kaguya, Orpheus F, Raoul, Messiah Picaro and the rest. The first summon of each is free.','Check these confidants are rank 10: Mishima (Sandalphon), Makoto (Cybele) and Kawakami (Ardha). For Satanael, also Ann and Hifumi.','“The Money-Grubbing Uncle” should already be done, because Futaba is maxed. If Sojiro won’t rank up, check your request list.','Don’t worry about Joker’s level. You can summon stronger personas from the compendium, and pay extra yen to fuse above your level.','Level Kaguya to 22 and register her. She’s your reusable Repel Phys donor.','Buy Blank Cards from Jose with flowers. Make one Insta-Heal card from Messiah Picaro, then have Yusuke copy it.','Get a Magic Ability donor from Network Fusion.'];
+// [date, weekday, class answer, daytime, evening, Velvet Room]
+const V='Try Network Fusion for Magic Ability, once per day. ';
+const DAYS=[
+['1/17','Tue','','Meet Ryuji for his special event. His final persona, William, pairs with your Izanagi build.','See Sojiro at Leblanc for rank 9. Carry a Hierophant persona. If he won’t rank up, the uncle request isn’t finished.',V+'Summon Izanagi-no-Okami. Level Kaguya to 22 and register her. Start Fafnir.'],
+['1/18','Wed','“Impressive”','Meet Kasumi in Kichijoji for rank 9. Carry a Faith persona. If she isn’t there, do Mementos today instead.','Free.',V+'Fuse Arahabaki, but only after Fafnir.'],
+['1/19','Thu','','Meet Kasumi for rank 10. This unlocks Maria. If you missed 1/18, this is rank 9.','See Sojiro for rank 10. This unlocks Kohryu.',V+'Fuse Kaguya Picaro.'],
+['1/20','Fri','','Mementos with Celestial Reading. Clear the new area first, because the Palace needs it. Alarm cards: Mabufu, Mazio, Arms Master, Enduring Soul, Bless Amp.','Free if the game lets you go out.','Register Arahabaki and Kaguya Picaro once their cards are on.'],
+['1/21','Sat','“A snake”','Meet Ann for her special event.','Free.',V+'Fuse Orpheus Picaro (F) and Yoshitsune.'],
+['1/22','Sun','','Palace: go all the way and secure the route. It’s due by 2/2, so this leaves plenty of room.','Jazz club, if you’re allowed out.','Level Yoshitsune towards 94.'],
+['1/23','Mon','','Meet Yusuke for his special event.','Spare Sojiro night if he isn’t rank 10 yet.',V+'Start Kohryu. Level Shiva to 88.'],
+['1/24','Tue','“Kind-hearted”, “Negative”, “Resentful”','Mementos with Celestial Reading. Alarm cards: Debilitate, Auto-Maraku, Auto-Masuku, Firm Stance, and Diamond Dust from a plain Alilat.','Spare Sojiro night.','Finish Orpheus, Izanagi-no-Okami and Kohryu.'],
+['1/25','Wed','','Meet Haru for her special event.','Free.',V+'Fuse Alilat, using Kohryu.'],
+['1/26','Thu','','Mementos with Celestial Reading. Alarm cards for Fafnir: Repel Ice, Repel Elec, Repel Wind, Repel Psy.','Spare Sojiro night.','Put the cards on Fafnir and register him.'],
+['1/27','Fri','“To friends of friends of friends”','Meet Makoto for her special event.','Free.',V+'Fuse Alice and level her to 85.'],
+['1/28','Sat','','Mementos with Celestial Reading. Alarm cards: Repel Bless, Concentrate, Atomic Flare, Nuke Amp.','Free if the game lets you go out.','Finish Fafnir and Alilat.'],
+['1/29','Sun','','Catch-up slot. Do anything you missed, or raise stats in Mementos.','Last useful jazz club night.',V+'Fuse Izanagi and your own Raoul.'],
+['1/30','Mon','','Mementos with Celestial Reading. Alarm cards: Riot Gun, Gun Amp. Spend any extra alarms on stats.','Spare Sojiro night.','Start Arsène’s fusion chain.'],
+['1/31','Tue','','Catch-up slot. If the Palace route isn’t secured, do it today.','Spare Sojiro night.',V+'Finish Arsène. Fuse Maria and level her to 98.'],
+['2/1','Wed','','Last Mementos trip. Alarm cards: God’s Hand, Inferno, Thunder Reign, Panta Rhei. The last three are for Satanael and carry over.','Last spare Sojiro night.','Finish Izanagi.'],
+['2/2','Thu','','See Kasumi for her special event. Then finish every fusion and register all your builds. Save in a separate slot.','Story only. The calling card goes out tonight.','Treat this as your last chance to register.'],
+['2/3','Fri','','Final battle.','After the credits, save your clear data and start NG+ from it.','']
+];
+const $=i=>document.getElementById(i),KEY='p5r-builds-v1';let D={};try{D=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const box=(id,h)=>`<li><label for="${id}"><input type="checkbox" id="${id}" ${D[id]?'checked':''}><div>${h}</div></label></li>`;
+const lab={own:'Built in',learn:'Level up',inherit:'Inherit',card:'Card',gallows:'Gallows',network:'Online'};
+const nm=n=>({'Arsene':'Arsène','Orpheus F Picaro':'Orpheus Picaro (F)','Orpheus F':'Orpheus F (original)'})[n]||n;
+const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1],mk=x=>`<mark>${x}</mark>`;
+const who=n=>`${nm(n)} (${PR[n][0]}, Lv ${PR[n][1]})`;
+// recipe help, nested so any missing ingredient can be opened too
+function rec(n,d=0){const p=PR[n];if(n=='Arsene')return '<p>Arsène is Joker’s first persona, so he’s already in your compendium.</p>';
+return `${p[4]?`<p>Fusing it needs ${p[4]} at rank 10.</p>`:''}${p[3].map((r,i)=>`<p>${i?'Or fuse':'Fuse'} <b>${r.map(who).join(' + ')}</b>${r.length>2?' in Advanced Fusion':''}.</p>`).join('')}${d<2?[...new Set(p[3].flat())].map(x=>`<details><summary>Don’t have ${nm(x)}?</summary>${rec(x,d+1)}</details>`).join(''):''}`}
+const miss=n=>`<details><summary>${nm(n)} isn’t in my compendium</summary>${rec(n)}</details>`;
+const keep=b=>`Keep these if you have them: ${b.s.map(s=>s[0]).join(', ')}. Replace anything else.`;
+function make(x,b){const T=G[b.id].t,t=nm(T);
+if(x.k=='do')return{h:x.t,m:x.m};
+if(x.k=='get')return{h:`${x.again?'Get another':'Get'} ${nm(x.n)}`,m:['Go into the Velvet Room and open the persona compendium.',`Find ${mk(who(x.n))} and summon it.${PR[x.n][2]?' It’s a DLC persona, so the first summon is free.':' It costs yen.'}`,
+...(x.has?[`Open its status screen and check it knows ${mk(x.has)}.`]:[]),...(x.trait?[`Check its trait is ${mk(x.trait)}. If it shows a different trait, fuse a fresh one with the recipe below and keep its own trait.`]:[])],x:miss(x.n)};
+if(x.k=='lvl')return{h:`Raise ${nm(x.n)} to Lv ${x.l}`,m:[`Check its skills first. If it already knows ${mk(x.s)}, skip this step.`,`In the Velvet Room, choose ${mk('Strengthen Persona')}.`,`Pick <b>${nm(x.n)}</b> as the one that gets stronger.`,`Pick a high-level persona you don’t need as the sacrifice. A ${PR[x.n][0]} persona gives more EXP.`,`Still below ${x.l}? It can only be strengthened once a day. To go again, register it in the compendium, remove it from your stock, then summon it again.`,`When it learns ${mk(x.s)} and asks what to forget, don’t forget ${x.s}.${x.n==T?' '+keep(b):''}`],w:'You can also equip it and win fights in Mementos. It gains EXP while it’s with you.'};
+if(x.k=='fuse'){const c=x.s.length,hi=PR[x.r]?.[1]>83,L=x.i.length>2;return{h:`Fuse ${nm(x.r)}`,m:['Save your game first.',`In the Velvet Room, choose ${mk(L?'Advanced Fusion':'Normal Fusion')}.`,L?`Pick <b>${nm(x.r)}</b>. It uses ${and(x.i.map(nm))}.`:`Pick <b>${nm(x.i[0])}</b>, then <b>${nm(x.i[1])}</b>.`,`Check the result says ${mk(nm(x.r))}. If it says anything else, back out.`,
+c?`When it asks which skills to pass on, pick ${and(x.s.map(mk))}.${c<4?' Fill any other slots with whatever you like.':''}`:'When it asks which skills to pass on, pick anything. They don’t matter here.',x.t?`When it asks for a trait, pick ${mk(x.t)}.`:'When it asks for a trait, pick anything. It doesn’t matter here.',...(hi?['If it’s above Joker’s level, the game asks for extra yen. Pay it.']:[]),'Confirm the fusion.',...(x.r==T?['Register it in the compendium. If it asks to replace the old entry, say yes.']:[])],
+w:(x.w?x.w+' ':'')+(c?`Skill not offered? The ingredients need at least ${c*3} skills between them to pass on ${c}. Level one of them up, then try again.`:'')}}
+if(x.k=='card'){const c=C[x.s],al=c[1];return{h:`Give ${t} ${x.s}`,m:[`Open the menu, then Items, then Skill Cards. If you already have ${mk(x.s)}, skip to the last instruction.`,'Get a Blank Card. Jose sells them in Mementos for 15 flowers each.',`Summon ${mk(who(c[0]))} from the compendium.${PR[c[0]][2]?' The first summon is free.':''}`,
+...(al?['This card needs a fusion alarm. Pay Chihaya in Shinjuku for a Celestial Reading.','Go into Mementos. Dash into weak shadows to Insta-Kill them until the game says a fusion alarm has started.','Go back to the entrance and into the Velvet Room. Don’t summon anything now.']:['Go into the Velvet Room when there’s no fusion alarm.']),
+`Choose ${mk('Itemize Persona')} and pick <b>${nm(c[0])}</b>. ${al?'This must be your first action. ':''}The preview should say ${mk(x.s)}. Confirm.`,`Do other builds need this card too? Before using it, give it to Yusuke with another Blank Card and he’ll copy it.`,`Use it: menu, Items, Skill Cards, ${mk(x.s)}, then <b>${t}</b>. If it asks what to replace: ${keep(b)}`],x:miss(c[0])}}
+if(x.k=='gal'){return{h:`Pass ${x.s} to ${t}`,m:[`Summon <b>${nm(x.n)}</b>${x.l?`. It must be Lv ${x.l} or higher, so it knows ${x.s}`:''}. ${x.l&&PR[x.n][1]<x.l?'If it’s lower, raise it with Strengthen Persona first, then register it so you can reuse it.':''}`,`Have <b>${t}</b> in your stock too, and register ${t} in the compendium.`,'Save your game. You’ll probably need to reload.',`In the Velvet Room, choose ${mk('Strengthen Persona')}.`,`Pick <b>${t}</b> as the one that gets stronger, and <b>${nm(x.n)}</b> as the sacrifice.`,`Look at which skill passed. If it’s ${mk(x.s)}, accept it. If not, load your save and try again.`,`If it asks what to replace: ${keep(b)}`,`Register ${t} again.`],w:`The skill is random, so this can take many tries.${x.s=='Repel Phys'?' A Repel Phys card from Chi You also works, if you have one.':x.s=='Victory Cry'?' If Izanagi-no-Okami can’t be chosen, skip this for now and use Repel Phys in the slot.':x.s=='Wage War'?' You can also get a card by negotiating with a Yaksini shadow (Human-eating Lady).':''}`,x:miss(x.n)}}
+if(x.k=='net')return{h:`Add ${x.s} (online)`,m:[`You need a persona from Network Fusion that knows ${mk(x.s)}. The <a href="#network">Magic Ability section</a> shows how.`,'Save your game.',`Choose ${mk('Strengthen Persona')}. Pick <b>${t}</b> to get stronger and your ${x.s} persona as the sacrifice.`,`If ${mk(x.s)} passes, accept it. If not, load your save and try again.`,`If it asks what to replace: ${keep(b)}`,`Register ${t}.`],w:'Can’t go online? Skip this step and use Concentrate in the slot for now.'}}
+const fin=b=>({h:'Check and register',m:[`Open ${nm(G[b.id].t)}’s status screen.`,`Check the trait is ${mk(b.t)}.`,`Check it has all eight: ${b.s.map(s=>s[0]).join(', ')}.`,'Go to the compendium and register it. This is the copy you’ll use in NG+.']});
+const M={};B.forEach(b=>M[b.id]=[...G[b.id].s.map(x=>make(x,b)),fin(b)]);
+const sid=(b,i)=>'go-'+b.id+'-'+i,all=b=>M[b.id],done=b=>all(b).filter((_,i)=>D[sid(b,i)]).length;
+const first=b=>{const i=all(b).findIndex((_,i)=>!D[sid(b,i)]);return i<0?all(b).length-1:i};
+let cur=B[0],at=first(cur);
+function deck(){$('deck').innerHTML=B.map(b=>`<a href="#${b.id}" aria-current="${b==cur}"><b>${b.num}</b><span><small>${done(b)} of ${all(b).length}</small>${b.n}</span><i style="width:${done(b)/all(b).length*100}%"></i></a>`).join('')}
+function view(focus){const b=cur,n=all(b).length,k=all(b)[at],dn=done(b),ck=!!D[sid(b,at)];$('view').innerHTML=`<h2 style="font-size:clamp(32px,7vw,48px)">${b.n}</h2><p class="meta">${b.a}. ${b.role}.</p><p class="need">${b.need}</p>
+<div class="play"><b>Step ${at+1} of ${n}</b><h3 id="sh" tabindex="-1">${k.h}</h3><div class="bar"><i style="width:${dn/n*100}%"></i></div><ol>${k.m.map(x=>`<li>${x}</li>`).join('')}</ol>${k.x||''}${k.w?`<p class="w">${k.w}</p>`:''}<div class="go"><button id="back" ${at?'':'disabled'}>Back</button><button class="yes" id="ok">${dn==n?'Build finished':ck?'Next step':'Done, next step'}</button></div></div>
+<div class="cols"><div><h3>All steps</h3><ul class="all">${all(b).map((x,i)=>`<li class="${i==at?'cur':''}"><label for="${sid(b,i)}"><input type="checkbox" id="${sid(b,i)}" aria-label="${x.h.replace(/"/g,'')} done" ${D[sid(b,i)]?'checked':''}></label><button data-i="${i}">${i+1}. ${x.h}</button></li>`).join('')}</ul></div>
+<div><h3>Finished build</h3><div class="trait" style="margin-top:12px">Trait<b>${b.t}</b>${b.te} ${b.tf}</div><ul class="sk">${b.s.map(s=>`<li><strong>${s[0]}</strong><em class="${s[1]}">${lab[s[1]]}</em></li>`).join('')}</ul></div></div>
+<div class="pn"><button id="prev">Previous build</button><button id="next">Next build</button><button id="clr">Clear these ticks</button></div>`;
+const go=d=>{location.hash=B[(B.indexOf(b)+d+B.length)%B.length].id},to=i=>{at=i;deck();view(1)};$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('back').onclick=()=>to(at-1);$('ok').onclick=()=>{D[sid(b,at)]=1;save();to(at<n-1?at+1:first(b))};
+$('view').querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>to(+e.dataset.i));
+if(focus){$('sh').focus({preventScroll:true});document.querySelector('.play').scrollIntoView()}
+let old=null;$('clr').onclick=e=>{if(old){Object.assign(D,old);old=null}else{old={};all(b).forEach((_,i)=>{const q=sid(b,i);if(D[q]){old[q]=1;delete D[q]}})}save();deck();all(b).forEach((_,i)=>$(sid(b,i)).checked=!!D[sid(b,i)]);e.target.textContent=old?'Undo clear':'Clear these ticks'}}
+function route(j){const h=location.hash.slice(1),b=B.find(x=>x.id==h);if(b){cur=b;at=first(b);deck();view();if(j)$('build').scrollIntoView()}}
+const use={};B.forEach(b=>b.s.forEach(s=>{if(s[1]=='card')(use[s[0]]??=[]).push(b.n)}));
+const rows=Object.keys(C).filter(k=>use[k]).sort((a,b)=>use[b].length-use[a].length);
+const cards=rows;
+$('tot').innerHTML=`You need <b>${cards.reduce((n,k)=>n+use[k].length,0)} cards</b>, and <b>${cards.filter(k=>C[k][1]).reduce((n,k)=>n+use[k].length,0)}</b> of them come from alarms. You only have to make each kind once (<b>${cards.length}</b> kinds, <b>${cards.filter(k=>C[k][1]).length}</b> from alarms), because Yusuke can copy a card you have.`;
+function table(){const q=$('q').value.trim().toLowerCase();$('ct').innerHTML=rows.filter(k=>(k+how(k)+use[k]).toLowerCase().includes(q)).map(k=>`<tr><td>${k}</td><td>${how(k)}</td><td data-l="Copies">${use[k].length}</td><td data-l="For">${use[k].join(', ')}</td></tr>`).join('')||'<tr><td>No matching card</td></tr>'}
+$('q').oninput=table;table();
+$('prep').innerHTML=PREP.map((x,i)=>box('prep-'+i,x)).join('');const LK={'Izanagi-no-Okami':'okami','Fafnir':'fafnir','Arahabaki':'arahabaki','Kaguya Picaro':'kaguya','Orpheus':'orpheus','Yoshitsune':'yoshitsune','Kohryu':'kohryu','Alilat':'alilat','Alice':'alice','Raoul':'raoul','Arsène':'arsene','Maria':'maria'};
+const lks=t=>{const a=Object.keys(LK).filter(k=>t.includes(k)&&!(k=='Raoul'&&!t.includes('own Raoul')));if(/Izanagi(?!-no)/.test(t))a.push('Izanagi');return a.length?`<div class="lk">${a.map(k=>`<a href="#${LK[k]||'izanagi'}">${k} steps</a>`).join('')}</div>`:''};
+const did=(d,k)=>'day-'+d[0].replace('/','-')+'-'+k,parts=d=>[['d','Daytime',d[3]],['e','Evening',d[4]],['v','Velvet Room',d[5]]].filter(x=>x[2]);
+function days(){const n=DAYS.find(d=>parts(d).some(x=>!D[did(d,x[0])]));$('days').innerHTML=DAYS.map(d=>`<li class="${d==n?'now':''}"><h3>${d[0]}<small>${d[1]}</small></h3><div>${d[2]?`<p class="ans">Class answer: ${d[2]}</p>`:''}<ul class="st">${parts(d).map(x=>box(did(d,x[0]),`<b>${x[1]}.</b> ${x[2]}`)).join('')}</ul>${lks(d[5])}</div></li>`).join('')}days();
+document.addEventListener('change',e=>{if(e.target.type=='checkbox'){const id=e.target.id;if(e.target.checked)D[id]=1;else delete D[id];save();deck();if(id.startsWith('go-')){at=first(cur);view();$(id).focus({preventScroll:true})}if(e.target.id.startsWith('day-')){const k=e.target.id;days();$(k).focus({preventScroll:true})}}});
+addEventListener('hashchange',()=>route(1));deck();view();route(1);
+self.__B=B;self.__M=M;self.__D=DAYS;self.__C=C;
+}
+</script></body></html>
