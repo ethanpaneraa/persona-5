@@ -1,0 +1,12 @@
+{
+  "name": "persona-5-checklist",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Persona 5 Royal build checklist, plus an offline PDF export.",
+  "scripts": {
+    "render": "node scripts/render-pdf.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

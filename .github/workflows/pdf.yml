@@ -1,0 +1,51 @@
+name: Export checklist PDF
+
+on:
+  push:
+    branches: [main]
+    # Only rebuild when the source page (or the renderer) changes. The commit
+    # this workflow makes touches only the PDF, so it never retriggers itself.
+    paths:
+      - 'index.html'
+      - 'scripts/render-pdf.js'
+      - 'package.json'
+      - '.github/workflows/pdf.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pdf-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Chromium (with system deps)
+        run: npx playwright install --with-deps chromium
+
+      - name: Render PDF
+        run: npm run render
+
+      - name: Commit the PDF if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add persona-5-checklist.pdf
+          if git diff --cached --quiet; then
+            echo "PDF unchanged — nothing to commit."
+          else
+            git commit -m "Update checklist PDF [skip ci]"
+            git push
+          fi
