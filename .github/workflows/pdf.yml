@@ -4,10 +4,12 @@ on:
   push:
     branches: [main]
     # Only rebuild when the source page (or the renderer) changes. The commit
-    # this workflow makes touches only the PDF, so it never retriggers itself.
+    # this workflow makes touches only the PDFs, so it never retriggers itself.
     paths:
       - 'index.html'
+      - 'confidants/**'
       - 'scripts/render-pdf.js'
+      - 'scripts/render-confidants-pdf.js'
       - 'package.json'
       - '.github/workflows/pdf.yml'
   workflow_dispatch:
@@ -42,10 +44,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add persona-5-checklist.pdf
+          git add persona-5-checklist.pdf persona-5-confidants.pdf
           if git diff --cached --quiet; then
             echo "PDF unchanged — nothing to commit."
           else
-            git commit -m "Update checklist PDF [skip ci]"
+            git commit -m "Update PDFs [skip ci]"
             git push
           fi

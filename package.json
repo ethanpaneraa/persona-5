@@ -4,7 +4,8 @@
   "private": true,
   "description": "Persona 5 Royal build checklist, plus an offline PDF export.",
   "scripts": {
-    "render": "node scripts/render-pdf.js"
+    "confidants": "node scripts/build-confidants.js",
+    "render": "node scripts/render-pdf.js && node scripts/render-confidants-pdf.js"
   },
   "devDependencies": {
     "playwright": "^1.49.0"
